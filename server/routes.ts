@@ -6,6 +6,8 @@ import { setupAuth, hashPassword } from "./auth";
 import { api } from "@shared/routes";
 import { z } from "zod";
 
+import passport from "passport";
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -40,7 +42,6 @@ export async function registerRoutes(
   });
 
   app.post(api.auth.login.path, (req, res, next) => {
-    const passport = require('passport');
     passport.authenticate('local', (err: any, user: any, info: any) => {
       if (err) return next(err);
       if (!user) return res.status(401).json({ message: info?.message || "Login failed" });
