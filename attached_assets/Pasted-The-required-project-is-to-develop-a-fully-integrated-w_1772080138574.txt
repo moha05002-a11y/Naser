@@ -1,0 +1,139 @@
+The required project is to develop a fully integrated web platform for alliance management and communication, designed with a dark, epic, post-apocalyptic theme inspired by the atmosphere of Doomsday: Last Survivors. The design must feel powerful, immersive, and suitable for a strategic survival environment.
+
+The website must be fast, stable, secure, and ensure permanent data storage. No messages should ever be lost when a user logs out or leaves the site.
+
+⸻
+
+The system must include a complete account registration system where each user has:
+	•	A unique username
+	•	An automatically generated numeric ID
+	•	Optional profile picture
+	•	Securely encrypted password
+
+Before accessing the platform for the first time, users must choose their interface language. Language selection is mandatory and cannot be skipped. Users may change their language later in the settings.
+
+⸻
+
+The text chat system is the core component of the platform and must include:
+	•	A main global chat
+	•	Ability to create multiple chat rooms
+	•	Display of username, user ID, and timestamp for each message
+	•	Permanent storage of all messages in the database
+	•	Automatic loading of previous messages upon login
+	•	Reply-to-message functionality
+	•	Mention system using @
+	•	Ability for Admins to pin messages
+	•	Ability for Admins to delete messages
+	•	“User is typing” indicator
+	•	Online/offline status display
+
+Under every message, there must be a small translation button. When clicked, the message is automatically translated into the interface language of the user who pressed it. The translation must be instant using a professional API such as Google Translate API or DeepL. The translated text should appear below the original message without replacing it.
+
+⸻
+
+The platform must include a clear role and permission system:
+
+Owner:
+	•	Full system control
+	•	Assign or remove Admin roles
+	•	Delete or modify any content
+	•	Manage all rooms
+
+Admin:
+	•	Create chat rooms
+	•	Delete chat rooms
+	•	Pin messages
+	•	Delete messages
+	•	Create and manage events
+	•	Manage the event schedule
+	•	Access the private Admin room
+
+Member:
+	•	Send messages
+	•	Use translation feature
+	•	Access permitted rooms
+	•	Join voice channels
+
+There must be a private room accessible only to the Owner and Admins.
+
+⸻
+
+An advanced event scheduling system must be included with:
+	•	Event title
+	•	Description
+	•	Date
+	•	Time
+	•	Time zone support
+	•	Live countdown timer
+	•	Event creator name
+	•	“I will attend” button
+	•	Display of participant count
+
+Only Admins can create, edit, or delete events.
+Event times must automatically adjust to each user’s local time zone.
+
+⸻
+
+The platform must include integrated voice channels using WebRTC:
+	•	Ability to create multiple voice rooms
+	•	Display users currently inside the room
+	•	Mute/unmute functionality
+	•	Leave channel option
+	•	Visual indicator of active speaker
+	•	Access restriction controls
+
+⸻
+
+Design requirements:
+
+The interface must feel epic and immersive.
+	•	Dark background (charcoal black or dark gray)
+	•	Buttons with orange or fiery red glow
+	•	Subtle glow and metallic UI effects
+	•	Strong, military-style typography
+	•	HUD-inspired control panel layout
+	•	Fully responsive design (desktop and mobile)
+	•	Full dark mode support
+
+The overall experience should resemble a strategic command center rather than a simple chat website.
+
+⸻
+
+Technical requirements:
+	•	Real-time chat using WebSockets
+	•	Reliable database (PostgreSQL or MongoDB recommended)
+	•	Encrypted password storage
+	•	JWT-based authentication
+	•	Anti-spam protection
+	•	Rate limiting
+	•	Login attempt monitoring
+	•	Scalable architecture for future expansion
+
+⸻
+
+Additional recommended features to enhance the platform:
+	•	Notification system when a user is mentioned
+	•	Activity points system
+	•	Visual badge for Admin users
+	•	File and image upload support in chat
+	•	Profanity filter
+	•	Admin activity log system
+	•	Temporary mute system
+	•	Room archiving capability
+	•	Message search functionality
+	•	User privacy settings
+	•	Full administrative dashboard
+
+⸻
+
+The system must be scalable and designed for future expansion, such as:
+	•	Mobile application development
+	•	Multiple alliances within the same platform
+	•	Internal voting system
+	•	Alliance announcement board
+	•	Activity analytics dashboard
+
+⸻
+
+The platform must deliver the experience of a powerful alliance command hub — not just a regular chat website.
+It should enhance coordination, organization, and communication among alliance members in a professional and immersive environment.
