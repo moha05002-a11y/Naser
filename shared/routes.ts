@@ -66,7 +66,7 @@ export const api = {
     create: {
       method: 'POST' as const,
       path: '/api/rooms/:roomId/messages' as const,
-      input: z.object({ content: z.string(), replyToId: z.number().optional() }),
+      input: z.object({ content: z.string(), imageUrl: z.string().optional(), replyToId: z.number().optional() }),
       responses: { 201: z.custom<typeof messages.$inferSelect>() },
     },
     translate: {
@@ -111,7 +111,7 @@ export const ws = {
     leaveRoom: z.object({ roomId: z.number() }),
   },
   receive: {
-    message: z.object({ id: z.number(), roomId: z.number(), userId: z.number(), content: z.string(), createdAt: z.string(), user: z.any() }),
+    message: z.object({ id: z.number(), roomId: z.number(), userId: z.number(), content: z.string(), imageUrl: z.string().optional().nullable(), createdAt: z.string(), user: z.any() }),
     typing: z.object({ roomId: z.number(), userId: z.number(), isTyping: z.boolean() }),
     userPresence: z.object({ userId: z.number(), isOnline: z.boolean(), lastSeenAt: z.string() }),
   }

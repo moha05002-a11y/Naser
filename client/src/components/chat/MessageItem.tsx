@@ -47,6 +47,17 @@ export default function MessageItem({ message, onReply }: { message: any, onRepl
 
         <p className="text-sm whitespace-pre-wrap leading-relaxed font-sans">{message.content}</p>
 
+        {message.imageUrl && (
+          <div className="mt-2 rounded overflow-hidden border border-primary/20">
+            <img 
+              src={message.imageUrl} 
+              alt="Shared image" 
+              className="max-w-full h-auto max-h-96 object-contain bg-black/20"
+              loading="lazy"
+            />
+          </div>
+        )}
+
         {translatedText && (
           <div className="mt-3 pt-2 border-t border-border/50 text-xs text-primary/80 italic font-sans">
             [Translated]: {translatedText}

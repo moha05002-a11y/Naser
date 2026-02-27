@@ -1,5 +1,5 @@
 import { useRooms } from "@/hooks/use-rooms";
-import { Hash, Mic, Calendar, Plus, ChevronDown } from "lucide-react";
+import { Hash, Mic, Calendar, Plus, ChevronDown, LogOut, Settings } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useCreateRoom } from "@/hooks/use-rooms";
 import { useAuth } from "@/hooks/use-auth";
 
-export default function Sidebar() {
+export default function Sidebar({ onSelect }: { onSelect?: () => void }) {
   const { data: rooms = [] } = useRooms();
   const [location] = useLocation();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -16,7 +16,7 @@ export default function Sidebar() {
   const [newRoomType, setNewRoomType] = useState<"text" | "voice">("text");
   
   const createRoom = useCreateRoom();
-  const { data: user } = useAuth();
+  const { data: user, logoutMutation } = useAuth();
   const canManageRooms = user?.role === "owner" || user?.role === "admin";
 
   const handleCreateRoom = (e: React.FormEvent) => {
@@ -34,7 +34,7 @@ export default function Sidebar() {
   const voiceRooms = rooms.filter(r => r.type === "voice");
 
   return (
-    <aside className="w-64 flex-shrink-0 border-r border-border bg-card/80 backdrop-blur-md flex flex-col hud-border m-2 mr-0">
+    <aside className="w-full md:w-64 h-full border-r border-border bg-card/80 backdrop-blur-md flex flex-col hud-border">
       <div className="p-4 border-b border-border/50">
         <h2 className="text-sm font-display text-muted-foreground uppercase tracking-widest">Navigation</h2>
       </div>
@@ -42,7 +42,7 @@ export default function Sidebar() {
       <div className="flex-1 overflow-y-auto p-3 space-y-6">
         {/* Events Nav */}
         <div>
-          <Link href="/events" className={`flex items-center gap-2 px-3 py-2 rounded-sm transition-all ${location === '/events' ? 'bg-primary/20 text-primary border border-primary/50' : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'}`}>
+          <Link href="/events" onClick={onSelect} className={`flex items-center gap-2 px-3 py-2 rounded-sm transition-all ${location === '/events' ? 'bg-primary/20 text-primary border border-primary/50' : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'}`}>
             <Calendar className="w-4 h-4" />
             <span className="font-display tracking-wide uppercase text-sm font-semibold">Events Command</span>
           </Link>
@@ -62,7 +62,7 @@ export default function Sidebar() {
             {textRooms.map(room => {
               const isActive = location === `/chat/${room.id}`;
               return (
-                <Link key={room.id} href={`/chat/${room.id}`} className={`flex items-center gap-2 px-3 py-2 rounded-sm transition-all ${isActive ? 'bg-primary/10 text-primary border-l-2 border-primary' : 'text-muted-foreground hover:bg-white/5 hover:text-foreground border-l-2 border-transparent'}`}>
+                <Link key={room.id} href={`/chat/${room.id}`} onClick={onSelect} className={`flex items-center gap-2 px-3 py-2 rounded-sm transition-all ${isActive ? 'bg-primary/10 text-primary border-l-2 border-primary' : 'text-muted-foreground hover:bg-white/5 hover:text-foreground border-l-2 border-transparent'}`}>
                   <Hash className="w-4 h-4" />
                   <span className="truncate text-sm">{room.name}</span>
                 </Link>
@@ -85,7 +85,7 @@ export default function Sidebar() {
             {voiceRooms.map(room => {
               const isActive = location === `/chat/${room.id}`;
               return (
-                <Link key={room.id} href={`/chat/${room.id}`} className={`flex items-center gap-2 px-3 py-2 rounded-sm transition-all ${isActive ? 'bg-primary/10 text-primary border-l-2 border-primary' : 'text-muted-foreground hover:bg-white/5 hover:text-foreground border-l-2 border-transparent'}`}>
+                <Link key={room.id} href={`/chat/${room.id}`} onClick={onSelect} className={`flex items-center gap-2 px-3 py-2 rounded-sm transition-all ${isActive ? 'bg-primary/10 text-primary border-l-2 border-primary' : 'text-muted-foreground hover:bg-white/5 hover:text-foreground border-l-2 border-transparent'}`}>
                   <Mic className="w-4 h-4" />
                   <span className="truncate text-sm">{room.name}</span>
                 </Link>
@@ -119,15 +119,20 @@ export default function Sidebar() {
       </Dialog>
       
       {/* User Profile Area */}
-      <div className="p-4 border-t border-border/50 bg-black/20 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded bg-secondary flex items-center justify-center border border-border">
-            <span className="text-xs font-bold text-muted-foreground">{user?.username.substring(0,2).toUpperCase()}</span>
+      <div className="p-4 border-t border-border/50 bg-black/20 flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded bg-secondary flex items-center justify-center border border-border">
+              <span className="text-xs font-bold text-muted-foreground">{user?.username.substring(0,2).toUpperCase()}</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-sm font-bold text-foreground leading-tight">{user?.username}</span>
+              <span className="text-[10px] text-primary font-mono">ID: {user?.numericId.toString().padStart(6, '0')}</span>
+            </div>
           </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-bold text-foreground leading-tight">{user?.username}</span>
-            <span className="text-[10px] text-primary font-mono">ID: {user?.numericId.toString().padStart(6, '0')}</span>
-          </div>
+          <Button variant="ghost" size="icon" onClick={() => logoutMutation.mutate()} className="text-muted-foreground hover:text-destructive">
+            <LogOut className="w-4 h-4" />
+          </Button>
         </div>
       </div>
     </aside>

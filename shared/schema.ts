@@ -29,6 +29,7 @@ export const messages = pgTable("messages", {
   roomId: integer("room_id").notNull(),
   userId: integer("user_id").notNull(),
   content: text("content").notNull(),
+  imageUrl: text("image_url"),
   replyToId: integer("reply_to_id"),
   isPinned: boolean("is_pinned").default(false),
   createdAt: timestamp("created_at").defaultNow(),

@@ -108,6 +108,7 @@ export async function registerRoutes(
         roomId: Number(req.params.roomId),
         userId: req.user.id,
         content: input.content,
+        imageUrl: input.imageUrl,
         replyToId: input.replyToId
       });
       res.status(201).json(msg);
