@@ -26,7 +26,7 @@ export function useCreateMessage(roomId: number) {
         credentials: "include",
       });
       if (!res.ok) throw new Error("Failed to send message");
-      const msg = api.messages.create.responses[201].parse(await res.json());
+      const msg = await res.json();
       
       // Manually update query data to show message immediately
       const listUrl = buildUrl(api.messages.list.path, { roomId });

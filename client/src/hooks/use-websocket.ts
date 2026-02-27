@@ -27,12 +27,11 @@ export function useWebSocket() {
         try {
           const { type, payload } = JSON.parse(e.data);
           
-          if (type === 'message') {
-            const data = ws.receive.message.parse(payload);
+          if (type === 'receive_message') {
+            const data = payload; // Direct payload for receive_message
             const queryKey = [buildUrl(api.messages.list.path, { roomId: data.roomId })];
             queryClient.setQueryData(queryKey, (old: any) => {
               if (!old) return [data];
-              // Prevent duplicates
               if (old.some((msg: any) => msg.id === data.id)) return old;
               return [...old, data];
             });
