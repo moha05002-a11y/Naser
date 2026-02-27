@@ -17,7 +17,7 @@ export function useMessages(roomId: number) {
 export function useCreateMessage(roomId: number) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (data: { content: string; replyToId?: number }) => {
+    mutationFn: async (data: { content: string; imageUrl?: string; replyToId?: number }) => {
       const url = buildUrl(api.messages.create.path, { roomId });
       const res = await fetch(url, {
         method: api.messages.create.method,
@@ -26,7 +26,16 @@ export function useCreateMessage(roomId: number) {
         credentials: "include",
       });
       if (!res.ok) throw new Error("Failed to send message");
-      return api.messages.create.responses[201].parse(await res.json());
+      const msg = api.messages.create.responses[201].parse(await res.json());
+      
+      // Manually update query data to show message immediately
+      const listUrl = buildUrl(api.messages.list.path, { roomId });
+      queryClient.setQueryData([listUrl], (old: any[] = []) => {
+        if (old.some(m => m.id === msg.id)) return old;
+        return [...old, msg];
+      });
+      
+      return msg;
     },
     // We don't necessarily invalidate because WebSocket will broadcast the new message
   });

@@ -64,17 +64,17 @@ export default function MessageItem({ message, onReply }: { message: any, onRepl
           </div>
         )}
 
-        {/* Message Actions - Hidden until hover */}
-        <div className={`absolute -top-3 ${isOwn ? 'left-2' : 'right-2'} opacity-0 group-hover:opacity-100 transition-opacity bg-card border border-border rounded shadow-lg flex items-center p-0.5`}>
-          <button onClick={() => onReply(message)} className="p-1.5 hover:bg-white/10 rounded text-muted-foreground hover:text-foreground transition-colors" title="Reply">
-            <Reply className="w-3 h-3" />
+        {/* Message Actions - Fixed to bottom right for sent, bottom left for received */}
+        <div className={`mt-2 flex ${isOwn ? 'justify-start' : 'justify-end'} gap-1`}>
+          <button onClick={() => onReply(message)} className="p-1 hover:bg-white/10 rounded text-muted-foreground hover:text-foreground transition-colors" title="Reply">
+            <Reply className="w-3.5 h-3.5" />
           </button>
-          <button onClick={handleTranslate} className="p-1.5 hover:bg-white/10 rounded text-muted-foreground hover:text-primary transition-colors" title="Translate">
-            <Languages className="w-3 h-3" />
+          <button onClick={handleTranslate} className="p-1 hover:bg-white/10 rounded text-muted-foreground hover:text-primary transition-colors" title="Translate">
+            <Languages className="w-3.5 h-3.5" />
           </button>
           {isAdmin && (
-            <button className="p-1.5 hover:bg-destructive/20 rounded text-muted-foreground hover:text-destructive transition-colors" title="Admin Action">
-              <ShieldAlert className="w-3 h-3" />
+            <button className="p-1 hover:bg-destructive/20 rounded text-muted-foreground hover:text-destructive transition-colors" title="Admin Action">
+              <ShieldAlert className="w-3.5 h-3.5" />
             </button>
           )}
         </div>
